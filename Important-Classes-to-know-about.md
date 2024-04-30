@@ -78,3 +78,37 @@ App.Display();
 ```
 
 By default Render() does ***NOT*** clear the screen or display the results, render draws to any RenderTarget it's fed, and can allow for things like multiple projects drawing to different RenderTargets/RenderWindows, in the future this *might* be changed as its stupidly inconvenient for any real use-case.
+
+## Variables
+
+### Resources
+Resources is a ``ResourceCollection``, used to hold any and all assets in the folder it's pointed to. useful for when you don't want to hard code paths, or manage Audio or Texture instances.
+
+### ActiveScene
+The current scene that's loaded, ``Null`` if no scenes are loaded.
+
+### debuggerContext
+The current ``DebuggerContext`` of the project, a ``DebuggerContext`` is a simple GUI that allows you to see all GameObjects in the ActiveScene and any public Component values. to create a DebuggerContext simply instance one like so:
+```
+Project myProject;
+
+new DebuggerContext(mainProject) // DebuggerContext will attach itself to the provided Project.
+```
+The ``DebuggerContext`` just sets up some GUIComponents inside the active scene, attaching them to a new gameObject named "EditorHudHolder"
+![image](https://github.com/ThatGuy-GEWP/SFML-GE/assets/24467262/55a4b7ba-cd85-4db9-9e7a-cd3af4cd4e8d)
+
+### App
+The attached RenderWindow, this is here simply because I cannot be bothered with the garbage that is mirroring all the RenderWindow events to Project, since for some unfathomable reason SFML.Net expects you to create a new RenderWindow every time you want to change anything other then the name and the icon, destroying all binded events in the process.
+
+This is accessible at all times as long as you can access the Project itself.
+
+### inputs
+A Dictionary with a key-value pair of <string, SFML.Window.Keyboard.Key>  
+Every Project.Update() call, the project will check the status of any keys inside the inputs dictionary.
+the various ways you can access the state of these inputs is explained in [AddInput()](#AddInput)
+
+### Started
+a bool that is true when the project has been started, false otherwise.
+
+### resourceDir
+a nullable string that contains the target directory to collect resources from, relative to where the project's executable was started.
