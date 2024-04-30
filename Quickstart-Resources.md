@@ -1,5 +1,5 @@
-# Your First Project
-Below is some code that simply creates and starts a project.
+# Project Template
+Below is some code that creates and starts a project.
 ```cs
 public class Program
     {
