@@ -19,7 +19,7 @@ Scene myScene = myProject.CreateScene("My Scene!") //Scene will default to the n
 
 
 ## CreateSceneAndLoad()
-Same as [CreateScene()](#CreateScene())
+Same as [CreateScene()](#CreateScene)
 
 An example of how to use CreateScene() is below
 ```cs
