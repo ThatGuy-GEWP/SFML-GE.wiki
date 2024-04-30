@@ -4,7 +4,9 @@ The ``Project`` class is the base of anything created with SFML-GE. A ``Project`
 The Project class also keeps track of user-defined inputs.
 Below are the methods inside the project class, and what they do.
 
-## CreateScene()
+
+## Methods
+### CreateScene()
 One of the most important functions of the Project class.
 Creates a scene but does not load it, great if you're initializing all your scenes at the start and only loading the
 ones you need manually.
@@ -17,20 +19,20 @@ Scene myScene = myProject.CreateScene("My Scene!") //Scene will default to the n
 // do things with the scene...
 ```
 
-## LoadScene()
+### LoadScene()
 A Created scene does nothing on its own, and for any of the GameObjects or components inside of it to update, it must be loaded.
 This function does just that, and if a scene is already loaded it will unload it and call the relevant functions.  
   
 Unloading a scene *will* stop all sounds. but any references to sounds *should* be kept alive.
 
-## CreateSceneAndLoad()
+### CreateSceneAndLoad()
 Same as [CreateScene()](#CreateScene), but calls [LoadScene()](#LoadScene) on itself after creation.
 Any scenes loaded *before* Project.Start() should not do anything, but for the sake of good practice, you should
 only load a scene when you need it.
 > [!NOTE]
 > If your planning on using multiple scenes, consider using [CreateScene()](#CreateScene) then loading it with [LoadScene()](#LoadScene)
 
-## GetResource<T>()
+### GetResource<T>()
 ``Project.GetResource`` is just a convenient wrapper and relays the parameters to the ``ResourceManager.GetResource`` function.
 
 An example of how to use GetResource<T>() is below.
@@ -41,7 +43,7 @@ Sprite2D mySprite;
 mySprite.Texture = myProject.GetResource<TextureResource>("testimg"); //Sets a sprite's texture to the texture "testimg"
 ```
 
-## AddInput()
+### AddInput()
 Lets you register an input to be monitored.
 This function will add the key under an input name to the ``inputs`` directory.
 if you would like you can access the directory *directly*, useful for things like a control screen.  
@@ -57,14 +59,14 @@ myProject.AddInput("jump", Keyboard.Key.Space); // registers the Space key to an
 you can check the status on these inputs with the functions:  
 ``IsInputPressed(string inputName)``, ``IsInputJustPressed(string inputName)``, ``IsInputReleased(string inputName)``.
 
-## Start()
+### Start()
 [Update()](#Update) will automatically run Start() if it hasn't been run yet. however this function exists so
 you can decide when you would like the project to start.
 
-## Update()
+### Update()
 Should be run every frame *before* [Render()](#Render), as its responsible for feeding draw calls *into* the RenderManager
 
-## Render()
+### Render()
 Usage:
 ```
 RenderWindow App;
