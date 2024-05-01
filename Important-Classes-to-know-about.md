@@ -1,5 +1,5 @@
 # Project
-The ``Project`` class is the base of anything created with SFML-GE. A ``Project`` exists to hold multiple scenes and all ``Resource``s via the ``ResourceManager``, such as images, sounds, fonts, shaders, and any custom ``Resource``s.
+The ``Project`` class holds just about everything in SFML-GE. A ``Project`` exists to hold multiple scenes and all ``Resource``s via the ``ResourceManager``, such as images, sounds, fonts, shaders, and any custom ``Resource``s.
 
 The Project class also keeps track of user-defined inputs.
 Below are the methods inside the project class, and what they do.
