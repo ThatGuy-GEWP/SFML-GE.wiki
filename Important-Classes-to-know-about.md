@@ -60,8 +60,8 @@ you can check the status on these inputs with the functions:
 ``IsInputPressed(string inputName)``, ``IsInputJustPressed(string inputName)``, ``IsInputReleased(string inputName)``.
 
 ### Start()
-[Update()](#Update) will automatically run Start() if it hasn't been run yet. however this function exists so
-you can decide when you would like the project to start.
+[Update()](#Update) will automatically run Start() if it hasn't been run yet. This function exists if
+you decide you want the project to start *before* the first Update, it should not be run multiple times.
 
 ### Update()
 Should be run every frame *before* [Render()](#Render), as its responsible for feeding draw calls *into* the RenderManager
