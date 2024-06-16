@@ -87,20 +87,10 @@ Resources is a ``ResourceCollection``, used to hold any and all assets in the fo
 ### ActiveScene
 The current scene that's loaded, ``Null`` if no scenes are loaded.
 
-### debuggerContext
-The current ``DebuggerContext`` of the project, a ``DebuggerContext`` is a simple GUI that allows you to see all GameObjects in the ActiveScene and any public Component values. to create a DebuggerContext simply instance one like so:
-```
-Project myProject;
-
-new DebuggerContext(mainProject) // DebuggerContext will attach itself to the provided Project.
-```
-The ``DebuggerContext`` just sets up some GUIComponents inside the active scene, attaching them to a new gameObject named "EditorHudHolder"
-![image](https://github.com/ThatGuy-GEWP/SFML-GE/assets/24467262/55a4b7ba-cd85-4db9-9e7a-cd3af4cd4e8d)
-
 ### App
-The attached RenderWindow, this is here simply because I cannot be bothered with the garbage that is mirroring all the RenderWindow events to Project, since for some unfathomable reason SFML.Net expects you to create a new RenderWindow every time you want to change anything other then the name and the icon, destroying all binded events in the process.
+The attached RenderWindow, this is here simply because I cannot be bothered with the garbage that is mirroring all the RenderWindow events to Project, since for some unfathomable reason SFML.Net expects you to create a new RenderWindow every time you want to change anything other than the name and the icon, destroying all bound events in the process.
 
-This is accessible at all times as long as you can access the Project itself.
+This is always accessible as long as you can access the Project itself.
 
 ### inputs
 A Dictionary with a key-value pair of <string, SFML.Window.Keyboard.Key>  
